@@ -7,7 +7,13 @@
 This app is a calculator that helps students to calculate different assignments. This calculator can add, subtract, multiply, and divide, and it saves the history of previous calculations.
 
 ## How to run it
+### With Docker
+ 
+    docker run -d --name things -p 8080:8000 tedibu/team-05:v1
+ 
+Then open http://localhost:8080. Or build it yourself: `docker build -t things:dev .`
 
+### Without Docker
 You need Python 3.10 or newer.
 
 ```bash
