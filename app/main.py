@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Optional
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
@@ -26,18 +27,44 @@ def index(request: Request):
 def calculate(
     num1: float = Form(...),
     op: str = Form(...),
-    num2: float = Form(...),
+    num2: Optional[float] = Form(None),
 ):
-    if op == "+":
-        result = num1 + num2
-    elif op == "-":
-        result = num1 - num2
-    elif op == "*":
-        result = num1 * num2
-    elif op == "/":
-        result = num1 / num2 if num2 != 0 else "Error (division by zero)"
+    if op == "%":
+        if num2 is not None:
+            result = (num1 / 100) * num2
+        else:
+            result = num1 / 100
+            num2 = 100.0
     else:
-        return RedirectResponse(url="/", status_code=303)
+        if num2 is None:
+            return RedirectResponse(url="/", status_code=303)
+
+        if op == "+":
+            result = num1 + num2
+        elif op == "-":
+            result = num1 - num2
+        elif op == "*":
+            result = num1 * num2
+        elif op == "/":
+            result = num1 / num2 if num2 != 0 else "Error (division by zero)"
+        else:
+            return RedirectResponse(url="/", status_code=303)
 
     storage.add_entry(num1, op, num2, result)
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.post("/clear")
+def clear_history():
+    storage.clear_entries()
+    return RedirectResponse(url="/", status_code=303)
+
+
+@app.post("/delete/{entry_id}")
+def delete_entry(entry_id: int):
+    if hasattr(storage, "delete_entry"):
+        storage.delete_entry(entry_id)
+    else:
+        entries = storage.all_entries()
+        entries[:] = [e for e in entries if e.get("id") != entry_id]
     return RedirectResponse(url="/", status_code=303)
