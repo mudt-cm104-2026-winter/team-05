@@ -31,11 +31,11 @@ The entries are kept in memory: after a restart the list is empty again.
 
 ## How we work
 
-Everyone clones the repository and creates their own branch with their real name.
-We write the issues we need to fix and work on as tasks.
-We separate the work equally and work on the issues together.
-After one pushes the code, the other two check it in pull requests and approve it.
-When we close an issue, we try to improve the app by adding extra features.
+- Everyone clones the repository and creates their own branch with their real name.
+- We write the issues we need to fix and work on as tasks.
+- We separate the work equally and work on the issues together.
+- After one pushes the code, the other two check it in pull requests and approve it.
+- When we close an issue, we try to improve the app by adding extra features.
 
 ## Sources
 
@@ -43,5 +43,5 @@ When we close an issue, we try to improve the app by adding extra features.
 
 ## Use of AI
 
-2026-11-16: Gemini, we used it for commands that weren't clear to us at the beginning. 
-2026-11-17: Gemini, we used it for code generation/debugging when we were stuck.
+2026-11-16: @KlentShutina15: Gemini, we used it for commands that weren't clear to us at the beginning.
+2026-11-17: @Tbushi07,@owen-debug3399: Gemini, we used it for code generation/debugging when we were stuck. After we got the code from Gemini each of us checked the app in our own branches to see the changes made.
