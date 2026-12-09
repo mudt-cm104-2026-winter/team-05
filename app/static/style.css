@@ -1,3 +1,4 @@
+
 :root {
     --bg-page: #0f1215;
     --bg-container: #171c1f;
@@ -94,9 +95,53 @@ body {
 }
 
 .top-bar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
     display: flex;
     justify-content: flex-end;
-    margin-bottom: 10px;
+    z-index: 1000;
+}
+
+#settings-button {
+    background-color: var(--bg-select);
+    color: var(--text-primary);
+    border: 1px solid var(--border-surface);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+#settings-button:hover {
+    background-color: var(--bg-select-hover);
+}
+
+#settings-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    padding: 18px;
+    background-color: var(--bg-container);
+    color: var(--text-primary);
+    border: 1px solid var(--border-container);
+    border-radius: 12px;
+    box-shadow: var(--shadow-container);
+}
+
+#settings-menu[hidden] {
+    display: none;
+}
+
+#settings-menu h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-heading);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-surface);
 }
 
 .theme-toggle-btn {
@@ -113,6 +158,12 @@ body {
 
 .theme-toggle-btn:hover {
     background-color: var(--bg-select-hover);
+}
+
+#settings-menu .theme-toggle-btn {
+    width: 100%;
+    border-radius: 8px;
+    padding: 10px;
 }
 
 h1 {
