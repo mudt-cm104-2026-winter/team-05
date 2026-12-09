@@ -23,9 +23,10 @@ The entries are kept in memory: after a restart the list is empty again.
 
 ## Team
 
-| GitHub         | Role   |
+| GitHub | Role |
+| --- | --- |
 | KlentShutina15 | Seat 1 |
-| Tbushi07       | Seat 2 |
+| Tbushi07 | Seat 2 |
 | owen-debug3399 | Seat 3 |
 
 ## How we work
@@ -42,5 +43,5 @@ The entries are kept in memory: after a restart the list is empty again.
 
 ## Use of AI
 
-2026-11-16: Gemini, we used it for commands that weren't clear to us at the beginning.
-2026-11-17: Gemini, we used it for code generation/debugging when we were stuck.
+2026-11-16: @KlentShutina15: Gemini, we used it for commands that weren't clear to us at the beginning.
+2026-11-17: @Tbushi07,@owen-debug3399: Gemini, we used it for code generation/debugging when we were stuck.
