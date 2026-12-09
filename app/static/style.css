@@ -1,3 +1,69 @@
+:root {
+    --bg-page: #0f1215;
+    --bg-container: #171c1f;
+    --bg-surface: #1f262b;
+    --bg-select: #242c32;
+    --bg-select-hover: #2f3a42;
+    --bg-result: #1d2630;
+    --bg-delete: #382020;
+    --bg-delete-hover: #4a2929;
+
+    --border-container: #262f35;
+    --border-surface: #303c44;
+    --border-history-item: #2a353d;
+    --border-result: #2b3e55;
+
+    --text-primary: #e4ebe6;
+    --text-heading: #f0f4f2;
+    --text-input: #f0f5f2;
+    --text-muted: #7b8893;
+    --text-subheading: #9aa8b2;
+    --text-clear: #b0bec5;
+    --text-history: #e2e8f0;
+    --text-result: #93c5fd;
+    --text-result-strong: #eff6ff;
+    --text-delete: #fca5a5;
+
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-focus: #3b82f6;
+    --accent-contrast: #ffffff;
+    --shadow-container: 0 20px 45px rgba(0, 0, 0, 0.5);
+}
+
+body.light-mode {
+    --bg-page: #f1f5f9;
+    --bg-container: #ffffff;
+    --bg-surface: #f8fafc;
+    --bg-select: #e2e8f0;
+    --bg-select-hover: #cbd5e1;
+    --bg-result: #eff6ff;
+    --bg-delete: #fee2e2;
+    --bg-delete-hover: #fecaca;
+
+    --border-container: #e2e8f0;
+    --border-surface: #cbd5e1;
+    --border-history-item: #e2e8f0;
+    --border-result: #bfdbfe;
+
+    --text-primary: #0f172a;
+    --text-heading: #0f172a;
+    --text-input: #0f172a;
+    --text-muted: #64748b;
+    --text-subheading: #475569;
+    --text-clear: #334155;
+    --text-history: #1e293b;
+    --text-result: #1d4ed8;
+    --text-result-strong: #1e3a8a;
+    --text-delete: #b91c1c;
+
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-focus: #2563eb;
+    --accent-contrast: #ffffff;
+    --shadow-container: 0 20px 45px rgba(15, 23, 42, 0.08);
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -6,23 +72,47 @@
 }
 
 body {
-    background-color: #0f1215;
-    color: #e4ebe6;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     padding: 24px;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .container {
-    background-color: #171c1f;
+    background-color: var(--bg-container);
     width: 100%;
     max-width: 580px;
     padding: 36px 32px;
     border-radius: 18px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-    border: 1px solid #262f35;
+    box-shadow: var(--shadow-container);
+    border: 1px solid var(--border-container);
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+}
+
+.theme-toggle-btn {
+    background-color: var(--bg-select);
+    color: var(--text-primary);
+    border: 1px solid var(--border-surface);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--bg-select-hover);
 }
 
 h1 {
@@ -30,7 +120,7 @@ h1 {
     font-size: 1.85rem;
     font-weight: 600;
     text-align: center;
-    color: #f0f4f2;
+    color: var(--text-heading);
     letter-spacing: 0.3px;
 }
 
@@ -52,31 +142,31 @@ h1 {
 .calc-form input {
     flex: 1;
     min-width: 0;
-    background-color: #1f262b;
-    color: #f0f5f2;
-    border: 1px solid #303c44;
+    background-color: var(--bg-surface);
+    color: var(--text-input);
+    border: 1px solid var(--border-surface);
 }
 
 .calc-form input::placeholder {
-    color: #7b8893;
+    color: var(--text-muted);
 }
 
 .calc-form input:focus,
 .calc-form select:focus {
-    border-color: #3b82f6;
+    border-color: var(--accent-focus);
 }
 
 .calc-form select {
-    background-color: #242c32;
-    color: #e4ebe6;
-    border: 1px solid #303c44;
+    background-color: var(--bg-select);
+    color: var(--text-primary);
+    border: 1px solid var(--border-surface);
     cursor: pointer;
     font-weight: 500;
 }
 
 .calc-form button {
-    background-color: #2563eb;
-    color: #ffffff;
+    background-color: var(--accent);
+    color: var(--accent-contrast);
     border: none;
     padding: 14px 24px;
     font-weight: 700;
@@ -85,22 +175,22 @@ h1 {
 }
 
 .calc-form button:hover {
-    background-color: #1d4ed8;
+    background-color: var(--accent-hover);
 }
 
 .latest-result {
     margin-top: 22px;
     padding: 16px;
-    background-color: #1d2630;
-    border: 1px solid #2b3e55;
+    background-color: var(--bg-result);
+    border: 1px solid var(--border-result);
     border-radius: 10px;
-    color: #93c5fd;
+    color: var(--text-result);
     font-size: 1.25rem;
     text-align: center;
 }
 
 .latest-result strong {
-    color: #eff6ff;
+    color: var(--text-result-strong);
 }
 
 .history-header {
@@ -108,14 +198,14 @@ h1 {
     justify-content: space-between;
     align-items: center;
     margin: 30px 0 14px;
-    border-bottom: 1px solid #262f35;
+    border-bottom: 1px solid var(--border-container);
     padding-bottom: 10px;
 }
 
 h2 {
     font-size: 1.2rem;
     font-weight: 500;
-    color: #9aa8b2;
+    color: var(--text-subheading);
 }
 
 .clear-btn,
@@ -130,21 +220,21 @@ h2 {
 }
 
 .clear-btn {
-    background-color: #242c32;
-    color: #b0bec5;
+    background-color: var(--bg-select);
+    color: var(--text-clear);
 }
 
 .clear-btn:hover {
-    background-color: #2f3a42;
+    background-color: var(--bg-select-hover);
 }
 
 .delete-btn {
-    background-color: #382020;
-    color: #fca5a5;
+    background-color: var(--bg-delete);
+    color: var(--text-delete);
 }
 
 .delete-btn:hover {
-    background-color: #4a2929;
+    background-color: var(--bg-delete-hover);
 }
 
 .history-list {
@@ -160,17 +250,17 @@ h2 {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #1f262b;
+    background-color: var(--bg-surface);
     padding: 12px 16px;
     border-radius: 10px;
-    border: 1px solid #2a353d;
+    border: 1px solid var(--border-history-item);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 1.05rem;
-    color: #e2e8f0;
+    color: var(--text-history);
 }
 
 .empty-msg {
-    color: #7b8893;
+    color: var(--text-muted);
     font-size: 1rem;
     text-align: center;
     padding: 12px 0;

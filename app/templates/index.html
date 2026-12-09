@@ -8,6 +8,12 @@
 </head>
 <body>
     <div class="container">
+        <div class="top-bar">
+            <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-pressed="false">
+                ☀️ Light Mode
+            </button>
+        </div>
+
         <h1>Calculator</h1>
 
         <form action="/calculate" method="post" class="calc-form">
@@ -56,5 +62,24 @@
             <p class="empty-msg">No calculations yet.</p>
         {% endif %}
     </div>
+
+    <script>
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function applyTheme(isLight) {
+            document.body.classList.toggle("light-mode", isLight);
+            themeToggle.textContent = isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+            themeToggle.setAttribute("aria-pressed", String(isLight));
+        }
+
+        const savedTheme = localStorage.getItem("calculator-theme");
+        applyTheme(savedTheme === "light");
+
+        themeToggle.addEventListener("click", () => {
+            const nextIsLight = !document.body.classList.contains("light-mode");
+            localStorage.setItem("calculator-theme", nextIsLight ? "light" : "dark");
+            applyTheme(nextIsLight);
+        });
+    </script>
 </body>
 </html>
