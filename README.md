@@ -22,10 +22,11 @@ Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 The entries are kept in memory: after a restart the list is empty again.
 
 ## Team
-|---|---|
-| GitHub         | Role   |
+
+| GitHub | Role |
+| --- | --- |
 | KlentShutina15 | Seat 1 |
-| Tbushi07       | Seat 2 |
+| Tbushi07 | Seat 2 |
 | owen-debug3399 | Seat 3 |
 
 ## How we work
