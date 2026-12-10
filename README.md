@@ -27,6 +27,13 @@ Then open http://127.0.0.1:8000 in your browser. Stop it with `Ctrl+C`.
 
 The entries are kept in memory: after a restart the list is empty again.
 
+### With Docker Compose
+
+    cp .env.example .env
+    docker compose up -d
+
+Then open http://localhost:8080.ory: after a restart the list is empty again.
+
 ## Team
 
 | GitHub | Role |
